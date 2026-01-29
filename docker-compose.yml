@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  proxy:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./proxy:/app
+    command: npm start
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+
+  backend1:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      - PORT=4000
+    command: npm start
+
+  backend2:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      - PORT=4001
+    command: npm start
+
+  backend3:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    environment:
+      - PORT=4002
+    command: npm start
+  
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
